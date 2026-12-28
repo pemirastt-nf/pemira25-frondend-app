@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
             value: ".*\\.vercel\\.app",
           },
         ],
+        missing: [
+          {
+            type: "header",
+            key: "x-forwarded-host",
+            value: "web\\.oktaa\\.my\\.id",
+          },
+        ],
         headers: [
           {
             key: "X-Robots-Tag",
