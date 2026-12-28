@@ -71,7 +71,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
      }, [resendCooldown]);
 
      useEffect(() => {
-          const savedState = sessionStorage.getItem("voting_state");
+          const savedState = sessionStorage.getItem("pemirasttnf-25:voting_state");
           if (savedState) {
                const { stage, savedEmail } = JSON.parse(savedState);
                if (stage === 'otp_input' && savedEmail) {
@@ -88,7 +88,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
                if (settings.isWinnerPublished || settings.is_winner_published) {
                     setIsWinnerPublished(true);
                     setAuthStage('voted'); // Just skip to a blocked state
-                    sessionStorage.removeItem("voting_state");
+                    sessionStorage.removeItem("pemirasttnf-25:voting_state");
                     return;
                }
           } catch (e) {
@@ -97,7 +97,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
 
           const token = storage.getItem("token");
           if (!token) {
-               const savedState = sessionStorage.getItem("voting_state");
+               const savedState = sessionStorage.getItem("pemirasttnf-25:voting_state");
                if (!savedState) {
                     setAuthStage('email_input');
                }
@@ -108,18 +108,18 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
                const status = await api.getVoteStatus(token);
                if (status.hasVoted) {
                     setAuthStage('voted');
-                    sessionStorage.removeItem("voting_state");
+                    sessionStorage.removeItem("pemirasttnf-25:voting_state");
                } else {
                     if (candidates.length === 0) {
                          const data = await api.getCandidates();
                          setCandidates(data);
                     }
                     setAuthStage('voting');
-                    sessionStorage.removeItem("voting_state");
+                    sessionStorage.removeItem("pemirasttnf-25:voting_state");
                }
           } catch (err) {
                storage.removeItem("token");
-               sessionStorage.removeItem("voting_state");
+               sessionStorage.removeItem("pemirasttnf-25:voting_state");
                setAuthStage('email_input');
           }
      };
@@ -136,7 +136,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
 
                setAuthStage('otp_input');
                setResendCooldown(60);
-               sessionStorage.setItem("voting_state", JSON.stringify({
+               sessionStorage.setItem("pemirasttnf-25:voting_state", JSON.stringify({
                     stage: 'otp_input',
                     savedEmail: email
                }));
@@ -160,7 +160,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
                const res = await api.verifyOtp(email, tokenToVerify);
                storage.setItem("token", res.token);
 
-               sessionStorage.removeItem("voting_state");
+               sessionStorage.removeItem("pemirasttnf-25:voting_state");
 
                if (res.user.has_voted) {
                     setAuthStage('voted');
@@ -471,7 +471,7 @@ export default function VoteView({ initialCandidates }: { initialCandidates: Can
                                    variant="ghost"
                                    onClick={() => {
                                         setAuthStage('email_input');
-                                        sessionStorage.removeItem("voting_state");
+                                        sessionStorage.removeItem("pemirasttnf-25:voting_state");
                                    }}
                                    className="w-full h-12 text-slate-500 font-medium hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-colors"
                               >

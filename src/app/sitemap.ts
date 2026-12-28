@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-     const baseUrl = 'https://pemira.nurulfikri.ac.id'; // Primary Domain
+     const baseUrl = 'https://web.oktaa.my.id/pemirasttnf-25'; // Primary Domain
 
      return [
           {

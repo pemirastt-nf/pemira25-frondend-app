@@ -40,7 +40,7 @@ Proyek ini dikembangkan dan dikelola secara resmi oleh tim Ikatan Mahasiswa STT 
 
 ## Menjalankan Proyek (Development)
 
-**Prasyarat:** Node.js ≥ 18, [pnpm](https://pnpm.io)
+**Prasyarat:** [Bun](https://bun.sh) ≥ 1.0 (atau Node.js ≥ 18)
 
 1. Clone repositori dan masuk ke direktorinya:
    ```bash
@@ -55,12 +55,12 @@ Proyek ini dikembangkan dan dikelola secara resmi oleh tim Ikatan Mahasiswa STT 
 
 3. Install dependensi:
    ```bash
-   pnpm install
+   bun install
    ```
 
 4. Jalankan development server:
    ```bash
-   pnpm dev
+   bun dev
    ```
 
 5. Buka [http://localhost:3000](http://localhost:3000) di browser.
@@ -71,10 +71,10 @@ Proyek ini dikembangkan dan dikelola secara resmi oleh tim Ikatan Mahasiswa STT 
 
 | Script | Perintah | Keterangan |
 |---|---|---|
-| Development | `pnpm dev` | Jalankan server lokal di port 3000 |
-| Build | `pnpm build` | Build untuk production |
-| Start | `pnpm start` | Jalankan hasil build production |
-| Lint | `pnpm lint` | Periksa kualitas kode dengan ESLint |
+| Development | `bun dev` | Jalankan server lokal di port 3000 |
+| Build | `bun run build` | Build untuk production |
+| Start | `bun start` | Jalankan hasil build production |
+| Lint | `bun run lint` | Periksa kualitas kode dengan ESLint |
 
 ---
 

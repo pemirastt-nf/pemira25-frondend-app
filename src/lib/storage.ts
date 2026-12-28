@@ -1,5 +1,5 @@
 // Storage utility with prefix to avoid conflicts
-const STORAGE_PREFIX = 'pemira_';
+const STORAGE_PREFIX = 'pemirasttnf-25:';
 
 export const storage = {
   setItem: (key: string, value: string) => {

@@ -32,7 +32,7 @@ const getHeaders = (token?: string | null) => {
 export const getTracePayload = async (): Promise<Record<string, string>> => {
      if (typeof window === 'undefined') return {};
      try {
-          const locCache = sessionStorage.getItem('voter_loc_cache');
+          const locCache = sessionStorage.getItem('pemirasttnf-25:voter_loc_cache');
           if (locCache) {
                const parsed = JSON.parse(locCache);
                return {
@@ -73,7 +73,7 @@ export const getTracePayload = async (): Promise<Record<string, string>> => {
           }
 
           if (ip) {
-               sessionStorage.setItem('voter_loc_cache', JSON.stringify({ ip, location }));
+               sessionStorage.setItem('pemirasttnf-25:voter_loc_cache', JSON.stringify({ ip, location }));
                return { _clientIp: ip, _clientLocation: location };
           }
      } catch {

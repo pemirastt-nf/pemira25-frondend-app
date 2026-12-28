@@ -1,9 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  basePath: "/pemirasttnf-25",
   output: 'standalone',
   allowedDevOrigins: ["localhost:3000", "10.0.3.111:3000"],
   reactCompiler: true,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        basePath: false,
+        has: [
+          {
+            type: "host",
+            value: ".*\\.vercel\\.app",
+          },
+        ],
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex",
+          },
+        ],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
@@ -21,15 +42,6 @@ const nextConfig: NextConfig = {
         hostname: "**"
       }
     ]
-  },
-  async redirects() {
-    return [
-      {
-        source: '/vote',
-        destination: '/',
-        permanent: false,
-      },
-    ];
   }
 };
 
