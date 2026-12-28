@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
         missing: [
           {
             type: "header",
-            key: "x-forwarded-host",
-            value: "web\\.oktaa\\.my\\.id",
+            key: "x-oktaa-proxy",
+            value: "1",
           },
         ],
         headers: [
@@ -29,6 +29,26 @@ const nextConfig: NextConfig = {
             value: "noindex",
           },
         ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/pemirasttnf-25/:path*",
+        basePath: false,
+        has: [{ type: "host", value: "pemira-sttnf.vercel.app" }],
+        missing: [{ type: "header", key: "x-oktaa-proxy", value: "1" }],
+        destination: "https://web.oktaa.my.id/pemirasttnf-25/:path*",
+        permanent: false,
+      },
+      {
+        source: "/:path*",
+        basePath: false,
+        has: [{ type: "host", value: "pemira-sttnf.vercel.app" }],
+        missing: [{ type: "header", key: "x-oktaa-proxy", value: "1" }],
+        destination: "https://web.oktaa.my.id/pemirasttnf-25",
+        permanent: false,
       },
     ];
   },
